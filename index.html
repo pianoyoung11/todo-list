@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routine Manager</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="app-container">
+
+        <!-- View 1: Monthly Calendar -->
+        <div id="calendar-view" class="view-container">
+            <header class="app-header">
+                <div class="calendar-nav">
+                    <button id="prev-month" class="nav-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <h1 id="current-month-year">September 2024</h1>
+                    <button id="next-month" class="nav-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div id="calendar-header" class="calendar-header-row">
+                <!-- Day Headers injected by JS -->
+            </div>
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- Days injected by JS -->
+            </div>
+        </div>
+
+        <!-- View 2: Daily Detail -->
+        <div id="detail-view" class="view-container hidden">
+            <header class="detail-header">
+                <button id="back-to-calendar" class="nav-btn text-btn">← Back</button>
+                <h2 id="detail-date-title">Monday, September 1</h2>
+            </header>
+
+            <div class="detail-content">
+                <!-- Left: To-Do -->
+                <section class="task-section">
+                    <h3>To-Do List</h3>
+                    <div class="input-group">
+                        <input type="text" id="new-todo-input" placeholder="Add a new task...">
+                        <button onclick="addToDo()" class="add-btn">+</button>
+                    </div>
+                    <ul id="todo-list" class="todo-list">
+                        <!-- Items injected by JS -->
+                    </ul>
+                </section>
+
+                <!-- Right: TimeTable -->
+                <section class="timetable-section">
+                    <h3>Timeline</h3>
+                    <div class="timetable-scroll-area">
+                        <div id="timetable-content">
+                            <!-- Hours injected by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

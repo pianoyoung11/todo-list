@@ -1,0 +1,436 @@
+:root {
+    --bg-color: #FFFFFF;
+    --text-main: #1A1A1A;
+    --text-sub: #888888;
+    --line-color: #E0E0E0;
+    --highlight-gray: #F5F5F5;
+    --font-family: 'Inter', sans-serif;
+
+    --header-height: 60px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: var(--font-family);
+    background: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    /* App-like feel */
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+}
+
+/* Layout */
+#app-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Vertical Centering */
+}
+
+.view-container {
+    height: 90vh;
+    /* Fixed high height for "cool size" but allows centering */
+    display: flex;
+    flex-direction: column;
+    padding: 0 40px;
+    /* Horizontal padding only */
+    max-width: 1400px;
+    /* Wide layout */
+    margin: 0 auto;
+    /* Horizontal center */
+    width: 100%;
+}
+
+/* Header */
+.app-header {
+    height: 120px;
+    /* Increased height for whitespace */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line-color);
+}
+
+.detail-header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line-color);
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    /* Consitent spacing */
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: var(--text-sub);
+    transition: all 0.2s ease;
+    border-radius: 50%;
+    /* Optional circle hover */
+}
+
+.nav-btn:hover {
+    color: var(--text-main);
+    background-color: var(--highlight-gray);
+    transform: scale(1.1);
+    /* Subtle emphasized hover */
+}
+
+.nav-btn svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.text-btn {
+    font-size: 1rem;
+    color: var(--text-sub);
+}
+
+.text-btn:hover {
+    color: var(--text-main);
+}
+
+h1 {
+    font-weight: 400;
+    /* Lighter weight for elegance */
+    font-size: 1.8rem;
+    letter-spacing: -0.03em;
+    min-width: 200px;
+    /* Prevent jumping when text changes */
+    text-align: center;
+}
+
+h2 {
+    font-weight: 500;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-sub);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Calendar Header Row */
+.calendar-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--line-color);
+    border: 1px solid var(--line-color);
+    border-bottom: none;
+    /* Merge with body */
+    flex-shrink: 0;
+    /* Maintain height */
+}
+
+/* Calendar Grid (Dates Only) */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr;
+    /* Rows stretch to fill container equally */
+    gap: 1px;
+    background: var(--line-color);
+    border: 1px solid var(--line-color);
+    /* border-top handled by header row or none if gap handles it?
+       Actually, if header has border-bottom: none, and grid has border-top: 1px...
+       Let's keep grid border normal and header border-bottom none. */
+    flex-grow: 1;
+    /* Fills remaining height */
+    overflow: hidden;
+    /* Safety */
+}
+
+.calendar-day-header {
+    background: var(--text-main);
+    /* Black Background */
+    color: var(--bg-color);
+    /* White Text */
+    height: 32px;
+    /* Fixed slim height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.calendar-day {
+    background: var(--bg-color);
+    padding: 10px;
+    /* min-height removed to allow 1fr scaling */
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Keep number at top */
+}
+
+.calendar-day:hover {
+    background: var(--text-main);
+    /* Black Hover */
+    color: var(--bg-color);
+    /* White Text */
+}
+
+.calendar-day:hover .day-number {
+    color: var(--bg-color);
+}
+
+.calendar-day .day-number {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.data-dot {
+    width: 5px;
+    height: 5px;
+    background-color: var(--text-main);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+/* Detail View Layout */
+.detail-content {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+    /* Contain scrolls */
+    gap: 40px;
+}
+
+/* Task Section (Left) */
+.task-section {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--line-color);
+    padding-right: 20px;
+}
+
+.input-group {
+    display: flex;
+    border-bottom: 1px solid var(--line-color);
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    flex: 1;
+    border: none;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.add-btn {
+    font-size: 1.5rem;
+    padding: 0 10px;
+    color: var(--text-sub);
+}
+
+.add-btn:hover {
+    color: var(--text-main);
+}
+
+.todo-list {
+    list-style: none;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #FAFAFA;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--line-color);
+    margin-right: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: var(--bg-color);
+}
+
+.todo-item.completed .checkbox {
+    background: var(--text-main);
+    border-color: var(--text-main);
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-sub);
+}
+
+.delete-btn {
+    margin-left: auto;
+    color: var(--text-sub);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.todo-item:hover .delete-btn {
+    opacity: 1;
+}
+
+/* Timeline Section (Right) */
+.timetable-section {
+    flex: 6;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Ensure it takes full height */
+    overflow: hidden;
+    /* Container doesn't scroll, child does */
+}
+
+.timetable-scroll-area {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-right: 10px;
+    height: 100%;
+    /* Explicit height to force scroll */
+    scroll-behavior: smooth;
+}
+
+/* 10-minute slot granularity (Horizontal Grid) */
+.time-hour-block {
+    display: flex;
+    border-bottom: 1px solid var(--line-color);
+    position: relative;
+    /* Context for absolute overlays if needed */
+    height: 50px;
+    /* Taller rows for better drag target */
+}
+
+.time-label {
+    width: 60px;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    /* Center vertically */
+    justify-content: flex-end;
+    padding-right: 15px;
+    border-right: 1px solid var(--line-color);
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+.time-slots-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    /* 6 Columns for 10 mins each */
+    position: relative;
+    background-color: var(--bg-color);
+}
+
+.time-slot-10min {
+    height: 100%;
+    /* Fill the row height */
+    border-right: 1px solid #F9F9F9;
+    /* Very subtle vertical separation */
+    cursor: pointer;
+    user-select: none;
+    /* Prevent text selection while dragging */
+    position: relative;
+}
+
+.time-slot-10min:last-child {
+    border-right: none;
+}
+
+/* Hover & Selection */
+.time-slot-10min:hover {
+    background: #F5F5F5;
+}
+
+.time-slot-10min.drag-selected {
+    background: #E0E0E0 !important;
+    /* Visual feedback during drag */
+}
+
+/* Schedule Block (Merged) */
+.schedule-block {
+    position: absolute;
+    top: 5px;
+    /* Margin top */
+    bottom: 5px;
+    /* Margin bottom */
+    /* Left/Right handled by inline styles or grid placement */
+
+    padding: 0 8px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    z-index: 10;
+
+    /* Black & White Styling */
+    background: var(--text-main);
+    /* #1A1A1A */
+    color: var(--bg-color);
+    /* #FFFFFF */
+    border-radius: 4px;
+    /* Soft merged look */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    pointer-events: auto;
+    /* Allow clicking to delete */
+    cursor: pointer;
+}
+
+/* When a schedule spans multiple columns, we can use absolute positioning calculation in JS */
